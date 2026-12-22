@@ -824,6 +824,119 @@
       padding: 14px;
     }
 
+    .gazette-card--navy {
+      border-left: 4px solid var(--navy);
+    }
+
+    .gazette-card--navy .card-tag {
+      color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .gazette-card--red {
+      border-left: 4px solid var(--accent);
+    }
+
+    .gazette-card--gold {
+      border-left: 4px solid var(--gold);
+    }
+
+    .gazette-card--gold .card-tag {
+      color: #9a5108;
+      background: var(--gold-soft);
+    }
+
+    .gazette-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 14px 0 4px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .gazette-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .gazette-legend i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--legend-color);
+    }
+
+    .testi-card.testi-card--navy {
+      border-left-color: var(--navy);
+    }
+
+    .testi-card--navy .testi-mark {
+      color: var(--navy);
+    }
+
+    .testi-card.testi-card--gold {
+      border-left-color: var(--gold);
+    }
+
+    .testi-card--gold .testi-mark {
+      color: var(--gold);
+    }
+
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .speaker-card {
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--surface-alt), var(--cream));
+    }
+
+    .speaker-card h3 {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+    }
+
+    .interviewer-byline {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      margin: 12px 0;
+      background: var(--navy-soft);
+      border-left: 4px solid var(--navy);
+      border-radius: 0 10px 10px 0;
+      color: var(--navy);
+    }
+
+    .interviewer-byline span {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .interviewer-byline strong {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+    }
+
+    @media (max-width: 760px) {
+      .speaker-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .card.hidden-by-filter {
       display: none;
     }
@@ -2329,7 +2442,7 @@
     <div class="page-meta-bar">
       <div class="page-indicator" id="pageIndicator">
         <span class="dot-live"></span>
-        <span>Page 1 / 10 — Couverture</span>
+        <span>Page 1 / 13 — Couverture</span>
       </div>
       <div>
         <button type="button" class="btn" id="prevTopBtn">&larr; Précédent</button>
@@ -2390,21 +2503,6 @@
         { a: "GESTION", clue: "Pilotage quotidien des moyens et des résultats.", r: 2, c: 7, d: "V" },
         { a: "PROJET", clue: "Démarche temporaire menée pour atteindre un résultat.", r: 3, c: 0, d: "H" },
         { a: "EQUIPE", clue: "Groupe de personnes qui collabore sur un objectif commun.", r: 11, c: 0, d: "H" }
-      ]
-    };
-
-    const STATS = {
-      fonctions: [
-        { label: "Direction de business unit / filiale", pct: 28, color: "#112546" },
-        { label: "Pilotage de projets stratégiques", pct: 32, color: "#d53e35" },
-        { label: "Conseil / organisation", pct: 22, color: "#ec851c" },
-        { label: "Autre (management opérationnel)", pct: 18, color: "#8a94a6" }
-      ],
-      profils: [
-        { label: "Ingénieur / technique", pct: 75 },
-        { label: "Scientifique / gestion", pct: 70 },
-        { label: "Juridique / littéraire", pct: 65 },
-        { label: "Santé / autre", pct: 60 }
       ]
     };
 
@@ -2519,28 +2617,6 @@
       return `<img class="${className}" src="${LOGO_SRC}" alt="${altText}" />`;
     }
 
-    function buildDonut() {
-      const total = STATS.fonctions.reduce((sum, item) => sum + item.pct, 0);
-      const radius = 52;
-      const circumference = 2 * Math.PI * radius;
-      let offset = 0;
-      const segments = STATS.fonctions.map((item) => {
-        const length = (circumference * item.pct) / total;
-        const dash = `${length.toFixed(2)} ${(circumference - length).toFixed(2)}`;
-        const seg = `<circle cx="66" cy="66" r="${radius}" fill="none" stroke="${item.color}" stroke-width="19" stroke-dasharray="${dash}" stroke-dashoffset="${(-offset).toFixed(2)}" />`;
-        offset += length;
-        return seg;
-      }).join("");
-      const label = STATS.fonctions.map((item) => `${item.label} ${item.pct} %`).join(", ");
-      return `
-        <svg viewBox="0 0 132 132" role="img" aria-label="Répartition des fonctions cibles : ${label}">
-          <g transform="rotate(-90 66 66)">${segments}</g>
-          <text class="donut-center-main" x="66" y="64" text-anchor="middle">100 %</text>
-          <text class="donut-center-sub" x="66" y="78" text-anchor="middle">débouchés</text>
-        </svg>
-      `;
-    }
-
     const PAGES = [
       {
         id: 1,
@@ -2600,38 +2676,44 @@
       },
       {
         id: 2,
-        shortTitle: "Histoire & Territoire",
-        render(activeFilter) {
+        shortTitle: "Démarche & questionnaire",
+        render() {
           return `
             <div>
-              <div class="edition-kicker">REPÈRES PATRIMONIAUX &amp; ACADÉMIQUES</div>
-              <h2>Un fil rouge entre patrimoine lillois et management</h2>
+              <div class="edition-kicker">PROJET GAZETTE · ENQUÊTE &amp; RETOURS D'EXPÉRIENCE</div>
+              <h2>Rendre le Master visible, par la preuve et le vécu</h2>
               <p>
-                De l'architecture du XVIII<sup>e</sup> siècle sur les rives de la Deûle à l'ancrage de l'IAE Lille fondé en 1956, cette édition retrace les lieux et les dynamiques qui façonnent l'identité du Master MDE.
+                Cette démarche vise à mieux connaître les candidats, comprendre leur expérience de formation et aider les futurs étudiants à se projeter en confiance. L'enquête Google Forms a été diffusée sur LinkedIn et WhatsApp.
               </p>
+              <div class="gazette-legend" aria-label="Code couleur des rubriques">
+                <span><i style="--legend-color: var(--navy)"></i>Profils &amp; programme</span>
+                <span><i style="--legend-color: var(--accent)"></i>Enquête &amp; chiffres</span>
+                <span><i style="--legend-color: var(--gold)"></i>Impact &amp; témoignages</span>
+              </div>
               <div class="cards-grid">
-                <div class="card ${activeFilter === "iae" ? "hidden-by-filter" : ""}">
-                  <span class="card-tag">1738 · Hospice Général</span>
-                  <h3>Pierre Vigné de Vigny</h3>
+                <div class="card gazette-card--navy">
+                  <span class="card-tag">Axe 1 · Profils &amp; contextes</span>
+                  <h3>Qui sont les candidats ?</h3>
                   <p style="margin:0; font-size:0.9rem;">
-                    Une façade ordonnancée et monumentale conçue pour accueillir et structurer la vie collective au bord de l'eau.
+                    Parcours initial, situation avant l'entrée, âge, attentes et sources de découverte de la formation.
                   </p>
                 </div>
-                <div class="card ${activeFilter === "iae" ? "hidden-by-filter" : ""}">
-                  <span class="card-tag">1953 · Quais &amp; Deûle</span>
-                  <h3>Transformation urbaine</h3>
+                <div class="card gazette-card--red">
+                  <span class="card-tag">Axe 2 · Expérience de formation</span>
+                  <h3>Quel est leur vécu ?</h3>
                   <p style="margin:0; font-size:0.9rem;">
-                    Le comblement du canal marque une mutation majeure des circulations et des paysages autour de l'avenue du Peuple Belge.
+                    Rythme hebdomadaire, adéquation de la formation aux attentes et équilibre entre vie personnelle, professionnelle et formation.
                   </p>
                 </div>
-                <div class="card ${activeFilter === "hospice" ? "hidden-by-filter" : ""}">
-                  <span class="card-tag">1956 · IAE Lille</span>
-                  <h3>Culture de gestion &amp; projet</h3>
+                <div class="card gazette-card--gold">
+                  <span class="card-tag">Axe 3 · Impact &amp; carrière</span>
+                  <h3>Qu'est-ce que le Master change ?</h3>
                   <p style="margin:0; font-size:0.9rem;">
-                    L'IAE Lille forme des profils capables de croiser analyse stratégique, conduite de projet et compréhension des territoires.
+                    Compétences mobilisées, évolution de poste, reconversion et recommandation du Master.
                   </p>
                 </div>
               </div>
+              <p class="caption">Témoignages sincères et vidéo au plus près des émotions : des retours d'expérience pour inspirer les actifs en évolution ou en reconversion.</p>
             </div>
           `;
         }
@@ -2660,61 +2742,33 @@
       },
       {
         id: 4,
-        shortTitle: "Interview alumni",
+        shortTitle: "Profils & accès",
         render() {
           return `
             <div>
-              <div class="edition-kicker">INTERVIEW · PARCOURS ALUMNI</div>
-              <h2>« Le MDE, je l'ai découvert grâce à un ancien »</h2>
-              <div class="interview-grid">
-                <div>
-                  <figure class="interview-photo">
-                    <img src="assets/bd-alumni.webp" alt="Portrait illustré d'un alumni du Master MDE sur le campus lillois" />
-                    <div class="interview-photo-badge">Portrait illustratif</div>
-                  </figure>
-                  <p class="interview-source">Portrait et propos reconstitués pour cette édition, à partir des récits de parcours du Master.</p>
+              <div class="edition-kicker">ENQUÊTE DIPLÔMÉS &amp; ÉTUDIANTS · IAE LILLE</div>
+              <h2>Des profils expérimentés, souvent déjà en activité</h2>
+              <p>Les réponses dessinent le profil des apprenants et les chemins qui les ont conduits au Master MAE MDE.</p>
+              <div class="cards-grid">
+                <div class="card gazette-card--navy">
+                  <span class="card-tag">Tranches d'âge</span>
+                  <h3>38,5 % · 35 à 44 ans</h3>
+                  <p style="margin:0; font-size:0.9rem;">38,5 % ont 45 ans ou plus ; 23,1 % ont entre 25 et 34 ans.</p>
                 </div>
-                <div>
-                  <div class="interview-profile">
-                    <span>Nicolas D.</span>
-                    <span>Promo 2019</span>
-                    <span>Consultant stratégie</span>
-                  </div>
-                  <p class="interview-lede">
-                    Nicolas n'avait pas prévu de faire du management. C'est une rencontre, lors d'un forum étudiant, qui a déplacé sa trajectoire vers le Master MDE. Il raconte un parcours fait de doutes, de projets collectifs et de déclics.
-                  </p>
-                  <div class="qa-list">
-                    <div class="qa-item">
-                      <span class="qa-q">Comment avez-vous connu le Master MDE ?</span>
-                      <p class="qa-a">
-                        J'étais en licence d'économie et je cherchais une suite concrète. Un alumni est venu présenter son parcours sur le stand de l'IAE Lille. Il a parlé du MDE comme d'un endroit où l'on apprend à décider avec des données, mais aussi avec des gens. Cette phrase m'est restée.
-                      </p>
-                    </div>
-                    <div class="qa-item">
-                      <span class="qa-q">Qu'est-ce qui vous a le plus surpris en arrivant ?</span>
-                      <p class="qa-a">
-                        La place du terrain. On ne restait pas dans les concepts : les cas étaient réels, les entreprises venaient nous challenger et les désaccords faisaient partie du travail. Au début, c'est inconfortable ; ensuite, ça devient une force.
-                      </p>
-                    </div>
-                    <div class="qa-item">
-                      <span class="qa-q">Un projet qui vous a marqué ?</span>
-                      <p class="qa-a">
-                        Un diagnostic pour une PME de la métropole lilloise. Notre équipe avait des profils très différents et nous n'étions pas d'accord sur le problème à résoudre. Apprendre à formuler une hypothèse commune, puis à la tester, a été le vrai apprentissage du MDE.
-                      </p>
-                    </div>
-                    <div class="qa-item">
-                      <span class="qa-q">Et aujourd'hui, dans votre métier ?</span>
-                      <p class="qa-a">
-                        Je travaille en conseil et je retrouve les mêmes réflexes : clarifier la question, écouter les parties prenantes, construire une recommandation qui tient debout. Le Master m'a donné une méthode et surtout l'habitude de ne pas sauter trop vite à la solution.
-                      </p>
-                    </div>
-                    <div class="qa-item">
-                      <span class="qa-q">Le conseil que vous donneriez à un futur étudiant ?</span>
-                      <p class="qa-a">
-                        Parlez aux anciens, allez voir les cours, testez votre curiosité. Le MDE n'est pas un choix à faire par défaut : c'est un choix à faire pour ce que l'on veut apprendre à faire ensuite.
-                      </p>
-                    </div>
-                  </div>
+                <div class="card gazette-card--navy">
+                  <span class="card-tag">Avant la formation</span>
+                  <h3>64 % salarié(e)s</h3>
+                  <p style="margin:0; font-size:0.9rem;">19,2 % étaient demandeurs d'emploi.</p>
+                </div>
+                <div class="card gazette-card--red">
+                  <span class="card-tag">Découverte du Master</span>
+                  <h3>30,7 % via le site de l'IAE Lille</h3>
+                  <p style="margin:0; font-size:0.9rem;">Le bouche-à-oreille et l'IA / les réseaux sociaux représentent chacun 26,9 %.</p>
+                </div>
+                <div class="card gazette-card--gold">
+                  <span class="card-tag">Motivation principale</span>
+                  <h3>46,2 % pour évoluer</h3>
+                  <p style="margin:0; font-size:0.9rem;">34,6 % recherchent de nouvelles compétences ; 15,4 % souhaitent obtenir un diplôme.</p>
                 </div>
               </div>
             </div>
@@ -2723,63 +2777,35 @@
       },
       {
         id: 5,
-        shortTitle: "Anciens élèves & témoignages",
+        shortTitle: "Expérience & témoignages",
         render() {
           return `
             <div>
-              <div class="edition-kicker">PAROLES D'ANCIENS · PROMOTIONS 2016-2024</div>
-              <h2>Ce que le MDE a changé dans leur parcours</h2>
-              <p>
-                Quatre anciens racontent la même bascule : une spécialité d'origine, l'envie de comprendre l'entreprise dans son ensemble, et un master qui fait le pont entre les deux.
-              </p>
-
-              <div class="testi-grid">
-                <div class="testi-card">
-                  <span class="testi-mark">&laquo;</span>
-                  <p class="testi-quote">
-                    J'arrivais avec une licence de biologie et l'impression de ne parler que la langue de mon laboratoire. Le MDE m'a donné la grammaire de l'entreprise : lire un bilan, arbitrer un investissement, défendre un budget. Aujourd'hui, c'est ce qui me permet de discuter d'égal à égal avec une direction générale.
-                  </p>
-                  <div class="testi-meta">
-                    <span class="testi-name">Amina B.</span>
-                    Promo 2016 · Responsable développement commercial, agroalimentaire
-                  </div>
+              <div class="edition-kicker">ENQUÊTE &amp; RETOURS D'EXPÉRIENCE · MASTER MAE MDE</div>
+              <h2>Un investissement soutenu, des compétences mobilisées</h2>
+              <p>Les réponses mettent en regard l'effort demandé par la formation, le vécu des apprenants et ses effets professionnels.</p>
+              <div class="cards-grid">
+                <div class="card gazette-card--red">
+                  <span class="card-tag">Travail personnel</span>
+                  <h3>58 % · plus de 10 h par semaine</h3>
+                  <p style="margin:0; font-size:0.9rem;">Plus de la moitié des répondants consacrent plus de dix heures hebdomadaires au travail personnel.</p>
                 </div>
-
-                <div class="testi-card">
-                  <span class="testi-mark">&laquo;</span>
-                  <p class="testi-quote">
-                    L'alternance a tout changé. Le mardi soir, je repartais en entreprise avec une question de cours à tester le mercredi matin. On n'apprend pas la gestion dans les livres : on l'apprend en se trompant, puis en comprenant pourquoi.
-                  </p>
-                  <div class="testi-meta">
-                    <span class="testi-name">Thomas L.</span>
-                    Promo 2021 · Chef de projet transformation, conseil
-                  </div>
+                <div class="card gazette-card--gold">
+                  <span class="card-tag">Vécu de la formation</span>
+                  <h3>3,46 / 5</h3>
+                  <p style="margin:0; font-size:0.9rem;">Score indiqué dans l'enquête pour le contenu de la formation et l'équilibre vie personnelle, vie professionnelle et formation.</p>
                 </div>
-
-                <div class="testi-card">
-                  <span class="testi-mark">&laquo;</span>
-                  <p class="testi-quote">
-                    La promo est petite, donc exigeante : on ne peut pas se cacher au fond de la salle. Les désaccords en projet étaient réels, et c'est là que j'ai appris à décider avec des informations incomplètes.
-                  </p>
-                  <div class="testi-meta">
-                    <span class="testi-name">Clara M.</span>
-                    Promo 2019 · Directrice de business unit, services
-                  </div>
+                <div class="card gazette-card--navy">
+                  <span class="card-tag">Compétences &amp; carrière</span>
+                  <h3>91 % mobilisent les acquis</h3>
+                  <p style="margin:0; font-size:0.9rem;">37,9 % déclarent avoir changé de situation professionnelle.</p>
                 </div>
-
-                <div class="testi-card">
-                  <span class="testi-mark">&laquo;</span>
-                  <p class="testi-quote">
-                    J'ai créé ma structure six mois après la sortie. Le mémoire m'a servi de business plan et le réseau des anciens de premier cercle de clients. Le MDE ne vous donne pas une idée : il vous donne la méthode pour la tenir.
-                  </p>
-                  <div class="testi-meta">
-                    <span class="testi-name">Julien P.</span>
-                    Promo 2023 · Fondateur, logistique
-                  </div>
+                <div class="card gazette-card--gold">
+                  <span class="card-tag">Recommandation</span>
+                  <h3>⭐⭐⭐⭐⭐</h3>
+                  <p style="margin:0; font-size:0.9rem;">La recommandation du Master est présentée avec cinq étoiles dans le support.</p>
                 </div>
               </div>
-
-              <p class="caption">Témoignages reconstitués pour cette édition : prénoms, promotions et fonctions sont illustratifs.</p>
             </div>
           `;
         }
@@ -2920,79 +2946,127 @@
       },
       {
         id: 9,
-        shortTitle: "Parcours Master MDE & REX",
+        shortTitle: "Programme & compétences",
         render() {
           return `
             <div>
-              <div class="edition-kicker">TEMPS FORTS DE LA FORMATION</div>
-              <h2>Parcours Master MDE &amp; Retours d'Expérience</h2>
+              <div class="edition-kicker">MASTER MAE MDE · SEMESTRES 3 &amp; 4</div>
+              <h2>Des fondations du management à la transformation</h2>
               <p>
-                Cette rubrique rassemble les repères clés du parcours : structuration des compétences, travail collectif et mise en perspective avec les retours d'expérience (REX).
+                Le programme articule pilotage du développement, gestion des ressources, environnement économique et projet professionnel. Le semestre 3 pose les fondations du management ; le semestre 4 met l'accent sur la transformation et l'impact.
               </p>
               <div class="cards-grid">
-                <div class="card">
-                  <span class="card-tag">Fondamentaux</span>
-                  <h3>Pilotage &amp; stratégie</h3>
-                  <p style="margin:0; font-size:0.9rem;">
-                    Développer une lecture transversale des organisations, des parties prenantes et des enjeux opérationnels.
-                  </p>
+                <div class="card gazette-card--navy">
+                  <span class="card-tag">Développement stratégique</span>
+                  <h3>Penser et entreprendre</h3>
+                  <p style="margin:0; font-size:0.9rem;">Management stratégique, entrepreneuriat et business game.</p>
                 </div>
-                <div class="card">
-                  <span class="card-tag">REX</span>
-                  <h3>Apprendre du terrain</h3>
-                  <p style="margin:0; font-size:0.9rem;">
-                    Capitaliser sur les témoignages et retours d'expérience pour clarifier ses choix professionnels et académiques.
-                  </p>
+                <div class="card gazette-card--red">
+                  <span class="card-tag">Performance organisationnelle</span>
+                  <h3>Piloter l'activité</h3>
+                  <p style="margin:0; font-size:0.9rem;">Audit et contrôle de gestion, organisation et pilotage de projet, finance d'entreprise.</p>
+                </div>
+                <div class="card gazette-card--gold">
+                  <span class="card-tag">Transformation digitale</span>
+                  <h3>Faire évoluer les pratiques</h3>
+                  <p style="margin:0; font-size:0.9rem;">Marketing digital et analyse de données.</p>
+                </div>
+                <div class="card gazette-card--navy">
+                  <span class="card-tag">Développement humain</span>
+                  <h3>Comprendre les organisations</h3>
+                  <p style="margin:0; font-size:0.9rem;">Gestion des ressources humaines, comportement organisationnel et droit du travail.</p>
+                </div>
+                <div class="card gazette-card--red">
+                  <span class="card-tag">Fondations de gestion</span>
+                  <h3>Maîtriser les fondamentaux</h3>
+                  <p style="margin:0; font-size:0.9rem;">Comptabilité générale, droit des affaires, marketing fondamental et anglais des affaires international.</p>
+                </div>
+                <div class="card gazette-card--gold">
+                  <span class="card-tag">Projet professionnel</span>
+                  <h3>Analyser, négocier, réaliser</h3>
+                  <p style="margin:0; font-size:0.9rem;">Négociation professionnelle, méthodologie de mission, projet de communication, mise en œuvre de projet et mémoire de fin d'études.</p>
                 </div>
               </div>
+              <p class="caption">Le support présente aussi la rédaction d'un mémoire et l'analyse-discussion comme fils conducteurs du parcours.</p>
             </div>
           `;
         }
       },
       {
         id: 10,
-        shortTitle: "Chiffres clés & débouchés",
+        shortTitle: "Nora interviewe deux alumni",
         render() {
           return `
             <div>
-              <div class="edition-kicker">CHIFFRES CLÉS · INSERTION &amp; DÉBOUCHÉS</div>
-              <h2>Où vont les diplômés du Master MDE ?</h2>
+              <div class="edition-kicker">LES TÉMOIGNAGES · MASTER MAE MDE</div>
+              <h2>Nora, à la rencontre de deux alumni</h2>
               <p>
-                Répartition des fonctions cibles et évolution des responsabilités selon le profil d'origine : deux lectures complémentaires des débouchés de la formation.
+                Deux parcours d'anciennes élèves, présentés séparément pour faire découvrir la formation et ses expériences.
               </p>
-
-              <div class="stats-grid">
-                <div class="chart-card">
-                  <h3 class="chart-title">Poids des fonctions cibles</h3>
-                  <p class="chart-sub">Répartition en %</p>
-                  <div class="donut-wrap">
-                    ${buildDonut()}
-                    <ul class="legend-list">
-                      ${STATS.fonctions.map((f) => `
-                        <li>
-                          <span class="legend-swatch" style="background:${f.color}"></span>
-                          <span>${f.label}</span>
-                          <b>${f.pct} %</b>
-                        </li>
-                      `).join("")}
-                    </ul>
-                  </div>
-                  <p class="chart-note">Source : données d'insertion de la promotion (tableaux F_Insertion_Promotion et D_Metiers_Debouches).</p>
+              <div class="interviewer-byline">
+                <span>Intervieweuse</span>
+                <strong>Nora</strong>
+              </div>
+              <div class="speaker-grid">
+                <article class="card gazette-card--navy speaker-card">
+                  <span class="card-tag">Alumni · parcours 1</span>
+                  <h3>Stéphanie</h3>
+                </article>
+                <article class="card gazette-card--gold speaker-card">
+                  <span class="card-tag">Alumni · parcours 2</span>
+                  <h3>Bettina</h3>
+                </article>
+              </div>
+              <div class="testi-grid">
+                <div class="testi-card testi-card--navy">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« Excellente réputation »</p>
+                  <div class="testi-meta">Le Master</div>
                 </div>
-
-                <div class="chart-card">
-                  <h3 class="chart-title">Évolution des responsabilités</h3>
-                  <p class="chart-sub">Selon le profil initial · en %</p>
-                  <div class="bar-rows">
-                    ${STATS.profils.map((p) => `
-                      <div class="bar-row">
-                        <span class="bar-label">${p.label}</span>
-                        <span class="bar-value">${p.pct} %</span>
-                        <span class="bar-track"><span class="bar-fill" style="width:${p.pct}%"></span></span>
-                      </div>
-                    `).join("")}
-                  </div>
-                  <p class="chart-note">Lecture : part des diplômés du profil concerné dont les responsabilités ont évolué.</p>
+                <div class="testi-card testi-card--red">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« Programme complet »</p>
+                  <div class="testi-meta">La formation</div>
+                </div>
+                <div class="testi-card testi-card--gold">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« Une connaissance 360 de l'entreprise »</p>
+                  <div class="testi-meta">Le programme</div>
+                </div>
+                <div class="testi-card testi-card--navy">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« Faire du sport : équilibre entre le corps et l'esprit »</p>
+                  <div class="testi-meta">Garder le rythme</div>
+                </div>
+                <div class="testi-card testi-card--gold">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« Ne rien lâcher, cela en vaut vraiment la peine. »</p>
+                  <div class="testi-meta">L'expérience du Master</div>
+                </div>
+                <div class="testi-card testi-card--red">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« Qualité et diversité du corps professoral (des élites) »</p>
+                  <div class="testi-meta">Le corps professoral</div>
+                </div>
+                <div class="testi-card testi-card--navy">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« Cours en présentiel »</p>
+                  <div class="testi-meta">La formation</div>
+                </div>
+                <div class="testi-card testi-card--gold">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« Sprint au premier semestre suivi d'un marathon »</p>
+                  <div class="testi-meta">Le rythme</div>
+                </div>
+                <div class="testi-card testi-card--red">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« L'organisation est la clé »</p>
+                  <div class="testi-meta">Garder le rythme</div>
+                </div>
+                <div class="testi-card testi-card--navy">
+                  <span class="testi-mark">&laquo;</span>
+                  <p class="testi-quote">« Le Bac+5 ouvre des portes »</p>
+                  <div class="testi-meta">Le diplôme</div>
                 </div>
               </div>
             </div>
@@ -3115,7 +3189,7 @@
               <div class="edition-kicker">MOT DE LA RÉDACTION · 1ÈRE ÉDITION · MAI 2027</div>
               <h2>Édito &amp; Infos Pratiques</h2>
               <p>
-                Conçue comme un support éditorial clair et accessible, cette gazette réunit l'histoire des lieux, une planche BD, une interview alumni, les témoignages d'anciens, la présentation vidéo du Master, un cahier de trois jeux, une galerie photo, les chiffres clés des débouchés, un comparatif avec les MBA et la carte de la communauté MDE.
+                Cette gazette rassemble la démarche d'enquête, les profils et retours des apprenants, le programme du Master MAE MDE, une planche BD, la vidéo du Master, un cahier de jeux, une galerie photo, un comparatif avec les MBA et la carte de la communauté MDE.
               </p>
               <div class="card" style="margin-top: 12px;">
                 <span class="card-tag">Accès &amp; Lecture</span>
